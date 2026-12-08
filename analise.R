@@ -1,4 +1,4 @@
-# Projeto 01 — Investimento e valor da empresa (painel de 5 empresas, 1935–1954)
+# Investimento e valor da empresa (painel de 5 empresas, 1935–1954)
 # Dados: Grunfeld, incluído no pacote plm (sem download).
 # Pergunta: o investimento de uma empresa responde ao valor de mercado e ao estoque de capital?
 library(plm)

@@ -1,11 +1,47 @@
-# 01 — Investimento e valor da empresa
+# Investimento e valor da empresa
 
-**Pergunta:** o investimento de uma empresa responde ao seu valor de mercado e ao estoque de capital?
-**Dados:** Grunfeld (pacote `plm`): 5 empresas dos EUA, 1935–1954, sem download.
-**Método:** painel com efeitos fixos; teste de Hausman para escolher entre efeitos fixos e aleatórios.
+Análise de dados em painel sobre como o investimento de empresas responde ao valor de mercado e ao estoque de capital.
 
-**Resultados**
-- Efeitos fixos: valor de mercado = 0,110 (EP 0,012); capital = 0,310 (EP 0,017); ambos significativos a 1%.
-- Teste de Hausman: p = 0,31, então os efeitos aleatórios também seriam consistentes. Mantive os fixos por ser a escolha mais conservadora.
+## Pergunta
 
-**Como rodar:** `Rscript analise.R` (saídas em `saidas/`).
+O investimento de uma empresa responde ao seu valor de mercado (sinal de oportunidades) e ao estoque de capital (restrição de capacidade)?
+
+## Dados
+
+Painel de Grunfeld: 5 empresas norte-americanas, 1935–1954 (200 observações). Disponível no pacote `plm`; não requer download.
+
+## Metodologia
+
+- Modelo de efeitos fixos (`within`) para controlar características não observadas de cada empresa.
+- Teste de Hausman para comparar efeitos fixos e aleatórios.
+
+## Resultados
+
+| Variável | Coeficiente | Erro-padrão | p-valor |
+|---|---|---|---|
+| Valor de mercado | 0,110 | 0,012 | < 0,001 |
+| Capital | 0,310 | 0,017 | < 0,001 |
+
+- Teste de Hausman: p = 0,31. Não há evidência contra efeitos aleatórios; os efeitos fixos foram mantidos por serem a escolha mais conservadora.
+
+## Limitações
+
+- Amostra pequena (5 empresas) e período antigo; os coeficientes não devem ser usados como estimativas atuais.
+- Relações de associação, sem identificação causal.
+
+## Estrutura
+
+- `analise.R`: script completo, da leitura dos dados à exportação dos resultados.
+- `saidas/`: tabelas e teste de Hausman gerados pelo script.
+
+## Como reproduzir
+
+Requer R e o pacote `plm`.
+
+```r
+install.packages("plm")
+```
+
+```bash
+Rscript analise.R
+```
